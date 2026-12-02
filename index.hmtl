@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRUNN — Luxury Gourmet Cookies | Bathinda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0a09;
+      --surface: #171412;
+      --surface-light: #221d1a;
+      --gold: #d4af37;
+      --gold-soft: #e6c975;
+      --cream: #f5efe6;
+      --muted: #a69c92;
+      --border: rgba(212, 175, 55, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding-bottom: 90px;
+    }
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(12, 10, 9, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem; font-weight: 700;
+      letter-spacing: 5px; color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-btn {
+      background: transparent; color: var(--gold);
+      border: 1px solid var(--gold); padding: 8px 14px;
+      border-radius: 999px; font-size: 0.82rem; font-weight: 500;
+      cursor: pointer; letter-spacing: 0.5px;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 960px; margin: 0 auto;
+      padding: 64px 20px 44px; text-align: center;
+    }
+    .eyebrow {
+      display: inline-block; font-size: 0.72rem;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--gold); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 4.1rem);
+      line-height: 1.08; color: var(--cream);
+      font-weight: 700; margin-bottom: 18px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      max-width: 580px; margin: 0 auto 28px;
+      color: var(--muted); font-size: 0.98rem;
+    }
+    .cta-primary {
+      display: inline-block; background: var(--gold); color: #120f0d;
+      padding: 14px 30px; border-radius: 6px; font-weight: 600;
+      text-decoration: none; font-size: 0.92rem; letter-spacing: 0.8px;
+      text-transform: uppercase; transition: transform 0.15s ease;
+    }
+    .cta-primary:hover { background: var(--gold-soft); transform: translateY(-1px); }
+
+    /* Trust Bar */
+    .trust-grid {
+      max-width: 960px; margin: 10px auto 48px; padding: 0 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
+    }
+    .trust-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 16px; text-align: center;
+    }
+    .trust-item strong {
+      display: block; color: var(--gold); font-size: 0.86rem;
+      letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 4px;
+    }
+    .trust-item span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Menu */
+    .section { max-width: 980px; margin: 0 auto; padding: 24px 20px 50px; }
+    .section-head { text-align: center; margin-bottom: 32px; }
+    .section-head h2 { font-size: 2.2rem; color: var(--gold); margin-bottom: 6px; }
+    .section-head p { color: var(--muted); font-size: 0.92rem; }
+
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .tag {
+      display: inline-block; font-size: 0.68rem; text-transform: uppercase;
+      letter-spacing: 1.5px; color: var(--gold-soft); margin-bottom: 10px;
+    }
+    .card h3 { font-size: 1.65rem; color: var(--cream); margin-bottom: 8px; line-height: 1.2; }
+    .card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
+
+    .sku-row {
+      background: var(--surface-light); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .sku-info strong { display: block; font-size: 0.88rem; color: var(--cream); }
+    .sku-info small { font-size: 0.76rem; color: var(--muted); }
+    .sku-right { display: flex; align-items: center; gap: 10px; }
+    .price { font-weight: 600; color: var(--gold); font-size: 0.95rem; }
+
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 6px;
+      border: 1px solid var(--gold); background: transparent;
+      color: var(--gold); font-size: 1rem; cursor: pointer; font-weight: 600;
+    }
+    .qty-btn.add-single {
+      width: auto; padding: 0 12px; font-size: 0.78rem;
+      background: var(--gold); color: #120f0d;
+    }
+    .qty-num { min-width: 18px; text-align: center; font-size: 0.9rem; font-weight: 600; }
+
+    /* Story */
+    .story-box {
+      background: linear-gradient(145deg, #191512, #110e0c);
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 32px 24px; text-align: center;
+    }
+    .story-box h2 { font-size: 2rem; color: var(--gold); margin-bottom: 12px; }
+    .story-box p { max-width: 680px; margin: 0 auto; color: var(--muted); font-size: 0.94rem; }
+
+    /* Floating Cart Bar */
+    .cart-bar {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 32px); max-width: 560px;
+      background: var(--gold); color: #120f0d;
+      border-radius: 12px; padding: 14px 18px;
+      display: none; justify-content: space-between; align-items: center;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.65); z-index: 60; cursor: pointer;
+    }
+    .cart-bar.show { display: flex; }
+    .cart-bar strong { font-size: 0.95rem; }
+    .cart-bar span { font-size: 0.85rem; font-weight: 600; }
+
+    /* Checkout Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--gold);
+      border-radius: 14px; width: 100%; max-width: 440px;
+      padding: 24px; max-height: 90vh; overflow-y: auto;
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px;
+    }
+    .modal-head h3 { font-size: 1.5rem; color: var(--gold); }
+    .close-btn {
+      background: transparent; border: none; color: var(--muted);
+      font-size: 1.4rem; cursor: pointer;
+    }
+    .summary-list { margin-bottom: 16px; font-size: 0.88rem; }
+    .summary-row {
+      display: flex; justify-content: space-between;
+      padding: 6px 0; border-bottom: 1px dashed rgba(255,255,255,0.08);
+    }
+    .summary-total {
+      display: flex; justify-content: space-between;
+      font-weight: 600; color: var(--gold); font-size: 1rem; padding-top: 10px;
+    }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin: 12px 0 5px; }
+    input, textarea {
+      width: 100%; background: var(--bg); color: var(--cream);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; font-family: inherit; font-size: 0.9rem;
+    }
+    .wa-submit {
+      width: 100%; margin-top: 18px; background: #25D366; color: #081c0f;
+      border: none; padding: 13px; border-radius: 8px;
+      font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    }
+
+    footer {
+      text-align: center; padding: 24px 20px;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand">BRUNN</a>
+    <button class="nav-btn" onclick="openModal()">My Box (<span id="topCount">0</span>)</button>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">0% Palm Oil &bull; 100% Eggless &bull; Crafted in Bathinda</div>
+    <h1>Slow-Browned Butter.<br><span>Real Dark Chocolate.</span></h1>
+    <p>Small-batch crispy gourmet mini cookies baked with pure Amul butter and 55% dark chocolate chunks. No palm oil, no shortcuts, no preservatives.</p>
+    <a href="#menu" class="cta-primary">Order Fresh Batch</a>
+  </section>
+
+  <div class="trust-grid">
+    <div class="trust-item"><strong>0% Palm Oil</strong><span>Only slow-browned pure Amul butter</span></div>
+    <div class="trust-item"><strong>55% Dark Choco</strong><span>Real cocoa butter chunks, zero compound</span></div>
+    <div class="trust-item"><strong>Sealed Crunch</strong><span>Airtight heat-sealed for 25-day freshness</span></div>
+    <div class="trust-item"><strong>Fresh Batches</strong><span>Baked to order in Bathinda, Punjab</span></div>
+  </div>
+
+  <section class="section" id="menu">
+    <div class="section-head">
+      <h2>Signature Menu</h2>
+      <p>Select your pack size below and send your order directly on WhatsApp.</p>
+    </div>
+    <div class="menu-grid" id="menuContainer"></div>
+  </section>
+
+  <section class="section">
+    <div class="story-box">
+      <h2>Why BRUNN?</h2>
+      <p>Most commercial biscuits are packed with cheap palm oil, artificial flavours, and chemical preservatives. BRUNN takes the slower road — caramelising pure Amul butter to a rich nutty gold, pairing it with real 55% dark chocolate, and heat-sealing every batch for clean, guilt-free indulgence.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong style="color:#d4af37; letter-spacing:2px;">BRUNN FOODS</strong> &bull; Bathinda, Punjab</p>
+    <p style="margin-top:6px;">Follow us on Instagram: <a href="https://instagram.com/brunnfoods" target="_blank">@brunnfoods</a></p>
+  </footer>
+
+  <div class="cart-bar" id="cartBar" onclick="openModal()">
+    <div><strong id="barItems">0 Items</strong> &bull; <span id="barTotal">₹0</span></div>
+    <span>Order on WhatsApp &rarr;</span>
+  </div>
+
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Your BRUNN Order</h3>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="summary-list" id="modalSummary"></div>
+      <div id="formArea">
+        <label for="custName">Your Name *</label>
+        <input id="custName" type="text" placeholder="e.g., Rohan Sharma" />
+        <label for="custAddr">Delivery Area / Address (Bathinda / HMEL Township) *</label>
+        <textarea id="custAddr" rows="2" placeholder="House / Quarter No., Sector or Area"></textarea>
+        <label for="custNote">Special Note (Optional — e.g., Gift Ribbon / Travel Pack)</label>
+        <input id="custNote" type="text" placeholder="Optional note" />
+        <button class="wa-submit" onclick="sendWhatsAppOrder()">Confirm &amp; Send on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // APNA 10-DIGIT WHATSAPP NUMBER YAHAN DAALNA (91 KE SAATH)
+    // Example: "919876543210" (koi space ya + sign mat lagana)
+    // ============================================================
+    const WHATSAPP_NUMBER = "917347511068";
+
+    const PRODUCTS = [
+      {
+        id: "choco-flax",
+        tag: "Bestseller • Intense Cocoa",
+        name: "Double Dark Choco & Flaxseed",
+        desc: "Rich dark cocoa dough loaded with 55% dark chocolate chunks, browned Amul butter & roasted flaxseeds.",
+        skus: [
+          { key: "cf-100", label: "100g Matte Pouch", sub: "8 Crispy Mini Cookies", price: 90 },
+          { key: "cf-250", label: "250g Luxury Gift Box", sub: "20 Mini Cookies • Heat-Sealed + Ribbon", price: 220 }
+        ]
+      },
+      {
+        id: "toasted-coco",
+        tag: "Aromatic • Crisp Bite",
+        name: "Golden Toasted Coconut & Choco",
+        desc: "Warm roasted coconut paired with slow-browned butter and real dark chocolate chunks for a clean crunch.",
+        skus: [
+          { key: "tc-100", label: "100g Matte Pouch", sub: "8 Crispy Mini Cookies", price: 90 },
+          { key: "tc-250", label: "250g Luxury Gift Box", sub: "20 Mini Cookies • Heat-Sealed + Ribbon", price: 220 }
+        ]
+      },
+      {
+        id: "assorted-mix",
+        tag: "Best for First-Time & Gifting",
+        name: "BRUNN Assorted Mix",
+        desc: "Half Double Dark Choco & Flaxseed and half Golden Toasted Coconut in one sealed luxury pack.",
+        skus: [
+          { key: "mx-100", label: "100g Matte Pouch", sub: "4 + 4 Mini Cookies", price: 90 },
+          { key: "mx-250", label: "250g Luxury Gift Box", sub: "10 + 10 Mini Cookies • Ribboned Box", price: 220 }
+        ]
+      }
+    ];
+
+    const cart = {};
+
+    function findSku(key) {
+      for (const p of PRODUCTS) {
+        for (const s of p.skus) {
+          if (s.key === key) return { product: p.name, ...s };
+        }
+      }
+      return null;
+    }
+
+    function updateQty(key, delta) {
+      cart[key] = (cart[key] || 0) + delta;
+      if (cart[key] <= 0) delete cart[key];
+      renderMenu();
+      renderCartBar();
+    }
+
+    function renderMenu() {
+      const container = document.getElementById("menuContainer");
+      container.innerHTML = PRODUCTS.map(p => `
+        <div class="card">
+          <div>
+            <span class="tag">${p.tag}</span>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+          </div>
+          <div>
+            ${p.skus.map(s => {
+              const q = cart[s.key] || 0;
+              return `
+                <div class="sku-row">
+                  <div class="sku-info">
+                    <strong>${s.label}</strong>
+                    <small>${s.sub}</small>
+                  </div>
+                  <div class="sku-right">
+                    <span class="price">₹${s.price}</span>
+                    ${q === 0
+                      ? `<button class="qty-btn add-single" onclick="updateQty('${s.key}', 1)">+ Add</button>`
+                      : `<div class="qty-box">
+                           <button class="qty-btn" onclick="updateQty('${s.key}', -1)">−</button>
+                           <span class="qty-num">${q}</span>
+                           <button class="qty-btn" onclick="updateQty('${s.key}', 1)">+</button>
+                         </div>`
+                    }
+                  </div>
+                </div>`;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderCartBar() {
+      let count = 0, total = 0;
+      for (const [key, qty] of Object.entries(cart)) {
+        const item = findSku(key);
+        if (item) { count += qty; total += item.price * qty; }
+      }
+      document.getElementById("topCount").textContent = count;
+      document.getElementById("barItems").textContent = count + (count === 1 ? " Pack" : " Packs");
+      document.getElementById("barTotal").textContent = "₹" + total;
+      document.getElementById("cartBar").classList.toggle("show", count > 0);
+    }
+
+    function openModal() {
+      const summary = document.getElementById("modalSummary");
+      const formArea = document.getElementById("formArea");
+      const entries = Object.entries(cart);
+      if (entries.length === 0) {
+        summary.innerHTML = "<p style='color:#a69c92;'>Your box is empty. Please add a cookie pack from the menu first.</p>";
+        formArea.style.display = "none";
+      } else {
+        let total = 0;
+        summary.innerHTML = entries.map(([key, qty]) => {
+          const item = findSku(key);
+          const sub = item.price * qty;
+          total += sub;
+          return `<div class="summary-row"><span>${qty} × ${item.product} (${item.label})</span><span>₹${sub}</span></div>`;
+        }).join("") + `<div class="summary-total"><span>Total Payable</span><span>₹${total}</span></div>`;
+        formArea.style.display = "block";
+      }
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("checkoutModal").classList.remove("open");
+    }
+
+    function sendWhatsAppOrder() {
+      const name = document.getElementById("custName").value.trim();
+      const addr = document.getElementById("custAddr").value.trim();
+      const note = document.getElementById("custNote").value.trim();
+      if (!name || !addr) {
+        alert("Please enter your Name and Delivery Area.");
+        return;
+      }
+      let total = 0;
+      const lines = ["*NEW BRUNN ORDER*", ""];
+      for (const [key, qty] of Object.entries(cart)) {
+        const item = findSku(key);
+        const sub = item.price * qty;
+        total += sub;
+        lines.push(`• ${qty} × ${item.product} — ${item.label} (₹${sub})`);
+      }
+      lines.push("", `*Total:* ₹${total}`, `*Name:* ${name}`, `*Address:* ${addr}`);
+      if (note) lines.push(`*Note:* ${note}`);
+      lines.push("", "Please confirm my batch delivery slot!");
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank");
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>
